@@ -1,5 +1,3 @@
-'
-
 # SQL Examples
 ## Event Exploration
 Count Sessions Across A Static Date Range
@@ -88,4 +86,19 @@ group by
 order by
     sessions desc
 ```
+**Key Takeaway #1**  
+You get 1 terabyte of query processing for free each month with Google BigQuery. When running your queries, focus on the number which explains how much data will be processed by the query. That’s the number you need to optimize against to make sure your queries won’t end up costing you a lot of money.
+
+**Key Takeaway #2**  
+The event_date and event_timestamp dimensions are useful for understanding when the hit happened, but you need to transform and format them first if you want to show them in a more readable format in the query results OR if you want to do calculations with them.
+
+**Key Takeaway #3**  
+WHERE and GROUP BY will be among the most common SQL expressions you’ll use in your queries. WHERE lets you filter the FROM table to only include specific rows as the target of the query (great way to get those costs down!) and GROUP BY lets you group values together in case you want to run calculations or aggregations with them.
 ## User Dimension
+Count Unique Users
+```sql
+select
+    count(distinct user_pseudo_id) as users
+from
+    `simoahava-com.analytics_206575074.events_20210601`
+```
