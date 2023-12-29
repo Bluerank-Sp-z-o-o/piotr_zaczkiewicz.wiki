@@ -4,7 +4,7 @@ BigQuery documentation: https://cloud.google.com/bigquery/docs/reference/standar
 The examples were prepared based on the "Query GA4 Data in Google BigQuery" course for the "simoahava-com" resource. To gain access to it, you must provide your e-mail address in the tab at the beginning of the course: https://www.teamsimmer.com/my-account/edit-account/
 
 ## Event Exploration
-Count Sessions Across A Static Date Range
+#### Count Sessions Across A Static Date Range
 ```sql
 select
     event_date,
@@ -19,7 +19,7 @@ group by
 order by
     event_date desc
 ```
-Count Sessions Across A Dynamic Date Range
+#### Count Sessions Across A Dynamic Date Range
 ```sql
 select
     event_date,
@@ -34,7 +34,7 @@ group by
 order by
     event_date desc
 ```
-Count Sessions Across Event And Intraday Tables
+#### Count Sessions Across Event And Intraday Tables
 ```sql
 select
     event_date as date,
@@ -49,7 +49,7 @@ group by
 order by
     date desc
 ```
-Count Sessions By Part Of Week
+#### Count Sessions By Part Of Week
 ```sql
 select
     event_date as date,
@@ -67,7 +67,7 @@ group by
 order by
     date desc
 ```
-Count Sessions By Part Of Day
+#### Count Sessions By Part Of Day
 ```sql
 select
     case
