@@ -1,5 +1,6 @@
 # SQL in BigQuery - Knowledge Compendium
 BigQuery documentation: https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax
+SQL Tutorial: https://www.w3schools.com/sql/default.asp
 
 The examples were prepared based on the "Query GA4 Data in Google BigQuery" course for the "simoahava-com" resource. To gain access to it, you must provide your e-mail address in the tab at the beginning of the course: https://www.teamsimmer.com/my-account/edit-account/
 
