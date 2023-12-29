@@ -99,14 +99,14 @@ The event_date and event_timestamp dimensions are useful for understanding when 
 **Key Takeaway #3**  
 WHERE and GROUP BY will be among the most common SQL expressions you’ll use in your queries. WHERE lets you filter the FROM table to only include specific rows as the target of the query (great way to get those costs down!) and GROUP BY lets you group values together in case you want to run calculations or aggregations with them.
 ## User Dimension
-Count Unique Users
+#### Count Unique Users
 ```sql
 select
     count(distinct user_pseudo_id) as users
 from
     `simoahava-com.analytics_206575074.events_20210601`
 ```
-Group Users By Year Of Their First Visit
+#### Group Users By Year Of Their First Visit
 ```sql
 select
     extract(year from timestamp_micros(user_first_touch_timestamp)) as year_first_touch,
@@ -120,7 +120,7 @@ having
 order by
     year_first_touch desc
 ```
-Group Users By Acquisition Campaign
+#### Group Users By Acquisition Campaign
 ```sql
 select
     traffic_source.source,
@@ -136,7 +136,7 @@ group by
 order by
     users desc
 ```
-Group Users By Geographical Location
+#### Group Users By Geographical Location
 ```sql
 select
     geo.continent,
@@ -152,7 +152,7 @@ group by
 order by 
     users desc
 ```
-Group Users By Technology
+#### Group Users By Technology
 ```sql
 select
     device.category,
@@ -204,7 +204,7 @@ group by
 ![image](https://github.com/Bluerank-Sp-z-o-o/piotr_zaczkiewicz/assets/131984930/2028e854-a73d-4ff5-b4d4-83bcb6003e4c)  
 UNNEST takes a single argument: the array or repeated field that you want to unpack.  
   
-**Unnest A Specific User Property**
+#### Unnest A Specific User Property
 ```sql
 select
     user_pseudo_id,
@@ -219,7 +219,7 @@ group by
     value.string_value
 ```
 ![image](https://github.com/Bluerank-Sp-z-o-o/piotr_zaczkiewicz/assets/131984930/2bd26ea1-a48d-4685-9832-f3e8785c1db1)  
-**Access A User Property With A Scalar Subquery**
+#### Access A User Property With A Scalar Subquery
 ```sql
 select
     user_pseudo_id,
@@ -234,7 +234,7 @@ having
 ![image](https://github.com/Bluerank-Sp-z-o-o/piotr_zaczkiewicz/assets/131984930/a100da68-7f65-40ca-952e-f29b868ad277)  
 MAX returns the largest (“maximum”) non-null value for the input. As an aggregate function, it combines nicely with GROUP BY, returning either a valid value or a null, but never a null if there’s also a valid value available.  
   
-**Access Multiple Properties With Scalar Subqueries**
+#### Access Multiple Properties With Scalar Subqueries
 ```sql
 select
     user_pseudo_id,
@@ -246,7 +246,7 @@ from
 group by 
     user_pseudo_id
 ```
-**Combine User Properties With Other User Data**  
+#### Combine User Properties With Other User Data  
 ```sql
 select
     user_pseudo_id,
